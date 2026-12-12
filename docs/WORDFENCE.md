@@ -5,7 +5,7 @@
 Ne plus dépendre d’une découverte humaine : chaque scan, fichier suspect, blocage
 ou connexion admin critique doit arriver dans les boîtes mail de l’équipe.
 
-## Configuration appliquée sur ummisco.fr (2026-03)
+## Configuration appliquée sur ummisco.fr (2026-12)
 
 | Paramètre | Valeur |
 |-----------|--------|
