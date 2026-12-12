@@ -1,0 +1,22 @@
+[Unit]
+Description=UMMISCO site monitor (uptime + contenu)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ummisco-monitoring
+ExecStart=/opt/ummisco-monitoring/.venv/bin/python -m monitor
+User=monitor
+Group=monitor
+Nice=10
+
+# Sécurité légère
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ummisco-monitoring/state /opt/ummisco-monitoring/logs
+
+[Install]
+WantedBy=multi-user.target

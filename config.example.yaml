@@ -1,0 +1,91 @@
+# Copier vers config.yaml et adapter.
+# Ne jamais committer config.yaml ni .env (secrets).
+
+site:
+  name: "UMMISCO"
+  url: "https://ummisco.fr/"
+  # URLs secondaires (optionnel)
+  urls:
+    - "https://ummisco.fr/"
+    # Ajouter d'autres pages stables si besoin (éviter les URLs de staging)
+  timeout_seconds: 20
+  # Codes HTTP acceptés
+  ok_status: [200]
+  # Suivre les redirections
+  allow_redirects: true
+  # User-Agent identifiable (utile pour logs OVH)
+  user_agent: "UMMISCO-Monitor/1.0 (+ops@ummisco)"
+
+# Indisponibilité
+uptime:
+  enabled: true
+  # Échecs consécutifs avant alerte (anti-faux-positifs)
+  fail_threshold: 2
+  # Latence max (ms) — alerte soft si dépassé
+  max_latency_ms: 8000
+
+# Défacement / intégrité contenu
+content:
+  enabled: true
+  # Chaînes qui DOIVENT être présentes (casse respectée sauf si ignore_case)
+  must_contain:
+    - "UMMISCO"
+  ignore_case: false
+  # Patterns INTERDITS (regex) — typiques de défacement / webshell
+  must_not_match:
+    - "(?i)hacked\\s+by"
+    - "(?i)owned\\s+by"
+    - "(?i)<\\?php"
+    - "(?i)eval\\s*\\("
+    - "(?i)base64_decode\\s*\\("
+    - "(?i)FilesMan"
+    - "(?i)c99shell"
+    - "(?i)wso\\s*shell"
+  # Empreinte HTML (SHA-256). Laisser vide au 1er run : le monitor
+  # enregistre automatiquement l'empreinte dans state/baseline.json
+  # Remplir ensuite pour figer une baseline connue-bonne.
+  expected_sha256: ""
+  # Si true, toute variation de hash = alerte (strict).
+  # Si false, seules must_contain / must_not_match déclenchent.
+  alert_on_hash_change: true
+  # Extraire et surveiller le <title>
+  watch_title: true
+
+ssl:
+  enabled: true
+  # Alerte si certificat expire dans N jours
+  warn_days: 21
+
+# Destinataires alertes
+alerts:
+  # Niveaux : critical | warning | info
+  min_level: warning
+  # Cooldown entre 2 alertes identiques (minutes)
+  cooldown_minutes: 30
+  # Toujours envoyer un digest quotidien même si OK
+  daily_digest: true
+  daily_digest_hour_utc: 7
+
+  email:
+    enabled: true
+    # Remplir via variables d'environnement (voir .env.example)
+    # SMTP_*  ALERT_TO
+    subject_prefix: "[UMMISCO-MONITOR]"
+
+  # SMS Free Mobile (FR) — https://mobile.free.fr/account/v2/api/sms
+  free_mobile:
+    enabled: false
+    # FREE_MOBILE_USER / FREE_MOBILE_PASS dans .env
+
+  # SMS Twilio (international)
+  twilio:
+    enabled: false
+    # TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN / TWILIO_FROM / TWILIO_TO
+
+  # Webhook optionnel (Slack / Discord / Mattermost)
+  webhook:
+    enabled: false
+    # WEBHOOK_URL dans .env
+
+state_dir: "./state"
+log_file: "./logs/monitor.log"
