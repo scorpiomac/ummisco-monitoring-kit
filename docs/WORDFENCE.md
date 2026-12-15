@@ -9,7 +9,7 @@ ou connexion admin critique doit arriver dans les boîtes mail de l’équipe.
 
 | Paramètre | Valeur |
 |-----------|--------|
-| Destinataires (`alertEmails`) | aboubacarsawadogo15@gmail.com, alexis.drogoul@ird.fr, agrignard@gmail.com, elisabeth.pereira@ird.fr, kathy.baumont@ird.fr |
+| Destinataires (`alertEmails`) | **aboubacarsawadogo15@gmail.com uniquement** (pas l’équipe IRD) |
 | Résumé email | **quotidien** (`email_summary_interval=daily`) |
 | Alertes scan | ON |
 | Connexion admin | ON |
